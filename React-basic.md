@@ -239,4 +239,40 @@ export default App;
 ---
 
 # Passing Data With Props & Dynamic Content
+Edit App.js 
+```
+import Todo from './components/Todo';
 
+function App() {
+  return (
+    <div>
+      <h1>My Todos</h1>
+      <Todo text='Learn React' />
+      <Todo text='Master React' />
+      <Todo text='Full React Course' />
+    </div>
+  );
+}
+
+export default App;
+```
+![](https://scontent.fbkk5-5.fna.fbcdn.net/v/t1.6435-9/174232481_10217963634472070_1365470215815342496_n.jpg?_nc_cat=100&ccb=1-3&_nc_sid=dbeb18&_nc_eui2=AeHje7uVVWUEJbiBg4OEw74-vZZDPDUF2vu9lkM8NQXa-4bu4yLJewpXMwST6B6xNbY&_nc_ohc=Q5hMOT4iW_QAX93htKa&_nc_ht=scontent.fbkk5-5.fna&oh=986b17d00f57688919760e3361702001&oe=60A0D09B)
+
+Edit Todo.js for Add Props Function
+```
+function Todo(props) {
+    return (
+        <div className="card">
+        <h2>{ props.text }</h2>
+        <div className="action">
+          <button className="btn">Delete</button>
+        </div>
+      </div>
+    );
+}
+export default Todo;
+```
+
+![](https://scontent.fbkk5-7.fna.fbcdn.net/v/t1.6435-9/173752182_10217963649472445_4437285346351937545_n.jpg?_nc_cat=108&ccb=1-3&_nc_sid=dbeb18&_nc_eui2=AeFJGCyOzkUGbk7E9UakE8V8VHID7YH9E3BUcgPtgf0TcNSgCegDvoucKlS2Y3iHchg&_nc_ohc=XJUoFJ_hf-IAX_d1gIF&_nc_ht=scontent.fbkk5-7.fna&oh=14868dbd9647880fb12bec6cb2fc74ed&oe=609EBDD1)
+
+![](https://scontent.fbkk5-3.fna.fbcdn.net/v/t1.6435-9/173275345_10217963654112561_3109528924779110114_n.jpg?_nc_cat=111&ccb=1-3&_nc_sid=dbeb18&_nc_eui2=AeFqLEQPwjViUrgYZ0fQ1d6vHwG7VsdIAl0fAbtWx0gCXQo7cTIX4R1gLB-uvGSJCVQ&_nc_ohc=ZhZrZvqFo14AX86yfPw&_nc_ht=scontent.fbkk5-3.fna&oh=af106b4ebba33684276a66c5c96744f0&oe=609DD7EB)
