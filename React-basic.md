@@ -1,9 +1,14 @@
+<style>
+H1{color:Blue !important;}
+H3{color:DarkOrange !important;}
+p{color:Black !important;}
+</style>
+
 # React basic
 
 ### Download Node.js version
 www.nodejs.org
 ___
-
 
 ### Open Terminal
 MK New Folder Projectname -> react-project
