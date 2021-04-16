@@ -234,3 +234,9 @@ export default App;
 ```
 ![](https://scontent.fbkk5-8.fna.fbcdn.net/v/t1.6435-9/174489354_10217963532189513_840836418589774007_n.jpg?_nc_cat=106&ccb=1-3&_nc_sid=dbeb18&_nc_eui2=AeE7s_F8QwUFLiuxOy_Lgm26D6G9NffCKBcPob0198IoF6NmBPt-IDa_7mIthGUVuO0&_nc_ohc=B2Bb1LrTdW8AX_fY9p9&_nc_ht=scontent.fbkk5-8.fna&oh=c85b28aa6eb3afe69c3c995748841258&oe=609E2961)
 
+![](https://scontent.fbkk5-5.fna.fbcdn.net/v/t1.6435-9/170753872_10217963548109911_4972001412726807095_n.jpg?_nc_cat=104&ccb=1-3&_nc_sid=dbeb18&_nc_eui2=AeEnhIz6U74k_jZPC_z7qxMZfsEAQX4ypmZ-wQBBfjKmZoZ0kHggFnG2upg2O1Fw9UU&_nc_ohc=-em6ZfPooeIAX_rYwnY&_nc_ht=scontent.fbkk5-5.fna&oh=c08d43747ca61f6d9f27d03a322cd65b&oe=60A09277)
+
+---
+
+# Passing Data With Props & Dynamic Content
+
