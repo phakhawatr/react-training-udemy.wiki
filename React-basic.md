@@ -307,7 +307,7 @@ export default Todo;
 # Adding More Overlay Components
 ### Add New File Modal.js at components Folder
 ![](https://scontent.fbkk5-6.fna.fbcdn.net/v/t1.6435-9/172580450_10217968297668647_708906136395153756_n.jpg?_nc_cat=102&ccb=1-3&_nc_sid=dbeb18&_nc_eui2=AeH3ONHP-_h6uLxljYZVhnKB-SZcNmaml-_5Jlw2ZqaX7916HfFcpylr0t6fewyheCw&_nc_ohc=QaG43ityWmwAX-vityD&_nc_ht=scontent.fbkk5-6.fna&oh=a58037b5c3b4dd73e4f98d143532df97&oe=60A24EEE)
----
+```
 function Modal() {
     return (
         <div className="modal">
@@ -319,24 +319,75 @@ function Modal() {
 }
 
 export default Modal;
----
+```
 ![](https://scontent.fbkk5-5.fna.fbcdn.net/v/t1.6435-9/171916106_10217968456272612_3350330002283868717_n.jpg?_nc_cat=100&ccb=1-3&_nc_sid=dbeb18&_nc_eui2=AeFsZVG_pmu5KDJa9J1yiBkoRG8aDSseAKpEbxoNKx4AqiASaW5kzqPBXE54OKuTIm4&_nc_ohc=CbmV0tC3cxIAX-lHMIQ&_nc_ht=scontent.fbkk5-5.fna&oh=5baf6674dc1c78bab509d1f4cda35839&oe=60A22425)
 
 ### Add New File Backdrop.js at components Folder for Background
 ![](https://scontent.fbkk5-3.fna.fbcdn.net/v/t1.6435-9/175127004_10217968360190210_1401133837248141202_n.jpg?_nc_cat=111&ccb=1-3&_nc_sid=dbeb18&_nc_eui2=AeFIaQnz8tDJHcby0Vo9ja-Bja72FrzYuZaNrvYWvNi5ltSYPO24kTpPSbKHWJ4GWJ8&_nc_ohc=wGIIEmZXSf0AX8THxom&_nc_ht=scontent.fbkk5-3.fna&oh=700254319fd553314877b515f9e17bfb&oe=609ECBAD)
 
----
+```
 function Backdrop() {
     return <div className='backdrop'></div>;
 }
 
 export default Backdrop;
----
+```
 ![](https://scontent.fbkk5-8.fna.fbcdn.net/v/t1.6435-9/171924127_10217968383750799_883805246500915814_n.jpg?_nc_cat=106&ccb=1-3&_nc_sid=dbeb18&_nc_eui2=AeFXxnN_-dRgdV04CSXUhHZqW1TDSep7x2lbVMNJ6nvHacu9LvxHsHs4IqVXMAMwQOE&_nc_ohc=BFCq_a68e2kAX-NdCET&_nc_ht=scontent.fbkk5-8.fna&oh=2495a5d6320f4554260b9b52bae8fd6a&oe=609EB008)
 
 ![](https://scontent.fbkk5-7.fna.fbcdn.net/v/t1.6435-9/174604978_10217968464192810_5034445974849273722_n.jpg?_nc_cat=108&ccb=1-3&_nc_sid=dbeb18&_nc_eui2=AeHeJtppRneELoBzeoWN5XM_36sksum6L4zfqySy6bovjFgw6h3FtMVjW2jZ3zz3uzk&_nc_ohc=uDVHDOuV-DwAX-JHIk0&_nc_ht=scontent.fbkk5-7.fna&oh=3ce64388ed79eb74ee59ca6a64a0fa0f&oe=60A1B90B)
+---
 
+# Introducing State
+### Edit App.js 
+```
+import Todo from './components/Todo';
 
+function App() {
+  return (
+    <div>
+      <h1>My Todos</h1>
+      <Todo text='Learn React' />
+      <Todo text='Master React' />
+      <Todo text='Full React Course' />
+    </div>
+  );
+}
 
+export default App;
+```
+![](https://scontent.fbkk5-5.fna.fbcdn.net/v/t1.6435-9/173902520_10217968630436966_670527869753044740_n.jpg?_nc_cat=104&ccb=1-3&_nc_sid=dbeb18&_nc_eui2=AeE-xDR907_9INS5-gGm9hAy5RYfdYKFe-_lFh91goV771v-vww415wCurQG-a_iTKk&_nc_ohc=IUGrkqFCopgAX94mhmY&_nc_ht=scontent.fbkk5-5.fna&oh=e6c5b44d32b98a839bb54c1d0cee00d0&oe=60A28555)
 
+### Edit Todo.js  add React Hook UseState
+```
+import { useState } from 'react';
 
+import Modal from './Modal';
+import Backdrop from './Backdrop';
+
+function Todo(props) {
+  const [ modalIsOpen, setModalIsOpen ] = useState(false);
+
+  function deleteHandler() {
+    setModalIsOpen(true);
+  }
+
+    return (
+        <div className='card'>
+        <h2>{ props.text }</h2>
+        <div className='action'>
+          <button className='btn' onClick={deleteHandler}>Delete</button>
+        </div>
+        {/* { modalIsOpen ? <Modal /> : null } */}
+        { modalIsOpen && <Modal /> }
+        { modalIsOpen && <Backdrop /> }
+      </div>
+    );
+}
+export default Todo;
+```
+![](https://scontent.fbkk5-4.fna.fbcdn.net/v/t1.6435-9/173697991_10217968635717098_9036485641483243825_n.jpg?_nc_cat=110&ccb=1-3&_nc_sid=dbeb18&_nc_eui2=AeF5DgBZntLCwFrE6RHqB17eDn6Gq2OimXYOfoarY6KZdkC5W50QNrYJ26xhzya-els&_nc_ohc=tWADBKa9UbMAX_PVYSr&_nc_ht=scontent.fbkk5-4.fna&oh=cfe0f18186e0368da582f0533715d655&oe=60A1D47D)
+
+### When Click Delete Button
+![](https://scontent.fbkk5-7.fna.fbcdn.net/v/t1.6435-9/172350914_10217968199346189_2277179573418907642_n.jpg?_nc_cat=107&ccb=1-3&_nc_sid=dbeb18&_nc_eui2=AeHny53HfcOrPuajHYe_RUnHYD7LKtwGpfVgPssq3Aal9a0lFUZb34mwvQnU2uNKTVM&_nc_ohc=MM207J7EsKQAX9SrUn4&_nc_ht=scontent.fbkk5-7.fna&oh=3e8bcb67e317cc30738cb56a86479bc0&oe=609EE296)
+
+![](https://scontent.fbkk5-7.fna.fbcdn.net/v/t1.6435-9/172567481_10217968640117208_8253753330972788752_n.jpg?_nc_cat=107&ccb=1-3&_nc_sid=dbeb18&_nc_eui2=AeHKZKrqMr0tq1iDcFZC4vD8rU7V4zoaye6tTtXjOhrJ7lvbDGT0ukN_s1fbI1XeXXM&_nc_ohc=YTWcLRb_cPAAX9cztsx&_nc_ht=scontent.fbkk5-7.fna&oh=3d6c19809bf59611f5bd34c9a87c3d21&oe=60A0C52D)
