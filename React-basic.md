@@ -279,5 +279,27 @@ export default Todo;
 ---
 
 # Handling Events
+### Add Event onClick Button in Todo.js
+```
+function Todo(props) {
+  function deleteHandler() {
+    console.log('Clicked');
+    console.log(props.text);
+  }
+
+    return (
+        <div className='card'>
+        <h2>{ props.text }</h2>
+        <div className='action'>
+          <button className='btn' onClick={deleteHandler}>Delete</button>
+        </div>
+      </div>
+    );
+}
+export default Todo;
+```
+![](https://scontent.fbkk5-3.fna.fbcdn.net/v/t1.6435-9/174628970_10217968188145909_8166736330616890836_n.jpg?_nc_cat=111&ccb=1-3&_nc_sid=dbeb18&_nc_eui2=AeGfYzePK27Y2DkDQ83g5RPXzHbDtm_8WfrMdsO2b_xZ-tHteowr4c0xzZglSLjJyZg&_nc_ohc=fJHbQOYmqfcAX-zsRZf&_nc_ht=scontent.fbkk5-3.fna&oh=2033350badf7a843b44640a3aaa4882d&oe=60A1B9E0)
+
+![](https://scontent.fbkk5-7.fna.fbcdn.net/v/t1.6435-9/172350914_10217968199346189_2277179573418907642_n.jpg?_nc_cat=107&ccb=1-3&_nc_sid=dbeb18&_nc_eui2=AeHny53HfcOrPuajHYe_RUnHYD7LKtwGpfVgPssq3Aal9a0lFUZb34mwvQnU2uNKTVM&_nc_ohc=MM207J7EsKQAX9SrUn4&_nc_ht=scontent.fbkk5-7.fna&oh=3e8bcb67e317cc30738cb56a86479bc0&oe=609EE296)
 
 
